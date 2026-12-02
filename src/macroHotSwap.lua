@@ -36,10 +36,10 @@ end
 local function BuildPotMacroBody(potName, quality)
     local potInfo = burstPotsIds[potName]
     if potInfo and potInfo[quality] then
-        return
-            "#showtooltip\n" .. "/dismount [mounted]\n" .. "/stopmacro [mounted]\n" .. "/cancelaura Burning Rush\n" ..
-                "/use [mod:ctrl]item:" .. potInfo[quality] ..
-                ";[mod:shift]Gladiator's Medallion;[known:111400]Burning Rush;[noknown:111400]Nether Ward"
+        return "#showtooltip\n" .. "/dismount [mounted]\n" .. "/stopmacro [mounted]\n" .. "/use [mod:ctrl]item:" ..
+                   potInfo[quality] ..
+                   ";[mod:shift]Gladiator's Medallion;[known:111400]Burning Rush;[noknown:111400]Nether Ward\n" ..
+                   "/stopmacro [mod]\n" .. "/cancelaura Burning Rush"
     end
     return ""
 end
